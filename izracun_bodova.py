@@ -19,7 +19,7 @@ def izracunaj_bodove(natjecatelji):
         for natjecatelj in zavrsili
     )
 
-      zavrsili.sort(key=lambda n: n["vrijeme"])
+    zavrsili.sort(key=lambda n: n["vrijeme"])
 
   
     for i, natjecatelj in enumerate(zavrsili):
