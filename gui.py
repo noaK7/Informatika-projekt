@@ -1,3 +1,4 @@
+
 import os
 
 from PySide6.QtWidgets import (
@@ -108,3 +109,129 @@ class MainWindow(QMainWindow):
         self.score_button.clicked.connect(self.start_scoring)
 
         self.main_layout.addWidget(self.score_button)
+
+    def start_scoring(self):
+
+        tekst = self.text_input.toPlainText()
+
+        if not tekst.strip():
+
+            QMessageBox.warning(
+                self,
+                "Greska",
+                "Prvo zalijepi tablicu rezultata!"
+            )
+
+            return
+
+        kategorija = self.category_box.currentText()
+
+        if not kategorija:
+
+            QMessageBox.warning(
+                self,
+                "Greska",
+                "Prvo odaberi kategoriju!"
+            )
+
+            return
+
+        #spremanje podataka
+        try:
+
+            with open("Ulaz.txt", "w", encoding="utf-8") as file:
+                file.write(tekst)
+
+            QMessageBox.information(
+                self,
+                "Uspjesno",
+                f"Tablica je spremljena u Ulaz.txt!\n"
+                f"Odabrana kategorija: {kategorija}"
+            )
+
+        except Exception as error:
+
+            QMessageBox.critical(
+                self,
+                "Greska",
+                str(error)
+            )
+
+    def apply_styles(self):
+
+        self.setStyleSheet("""
+            QMainWindow {
+                background-color: #20242b;
+            }
+
+            QLabel {
+                color: #eeeeee;
+                font-size: 14px;
+            }
+
+            QLabel#title {
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            QLabel#sectionTitle {
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+            QFrame#textFrame {
+                background-color: #292f38;
+                border: 1px solid #414955;
+                border-radius: 10px;
+            }
+
+            QTextEdit {
+                background-color: #20242b;
+                color: white;
+                border: 1px solid #414955;
+                border-radius: 7px;
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            QPushButton {
+                background-color: #384453;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            QPushButton:hover {
+                background-color: #4a5b70;
+            }
+
+            QPushButton#scoreButton {
+                background-color: #287c58;
+                font-size: 16px;
+                font-weight: bold;
+                padding: 15px;
+            }
+
+            QPushButton#scoreButton:hover {
+                background-color: #32966b;
+            }
+
+            QComboBox {
+                background-color: #292f38;
+                color: white;
+                border: 1px solid #414955;
+                border-radius: 7px;
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            QComboBox QAbstractItemView {
+                background-color: #292f38;
+                color: white;
+                selection-background-color: #384453;
+            }
+        """)
+
+        self.title.setObjectName("title")
