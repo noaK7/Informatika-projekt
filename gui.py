@@ -140,6 +140,7 @@ class MainWindow(QMainWindow):
         try:
 
             with open("Ulaz.txt", "w", encoding="utf-8") as file:
+                file.write(f"{kategorija}\n" )
                 file.write(tekst)
 
             QMessageBox.information(
