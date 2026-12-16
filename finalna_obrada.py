@@ -8,10 +8,31 @@ def grupiraj_po_natjecateljima(natjecatelji):
     return grupirani
 
 
+def grupiraj_po_kategorijama(natjecatelji):
+    kategorije = {}
+    for natjecatelj in natjecatelji:
+        kategorija = natjecatelj["kategorija"]
+        if kategorija not in kategorije:
+            kategorije[kategorija] = []
+        kategorije[kategorija].append(natjecatelj)
+    return kategorije
+
+
+def izdvoji_kategoriju(natjecatelji, kategorija):
+    izdvojeni = []
+    for natjecatelj in natjecatelji:
+        if natjecatelj["kategorija"] == kategorija:
+            izdvojeni.append(natjecatelj)
+    return izdvojeni
+
 
 def izracunaj_ukupne_bodove(bodovi, broj_natjecanja):
     k = broj_natjecanja // 2 + 1
-    najbolji = sorted(bodovi, reverse=True)[:k]
+    vazeci_bodovi = []
+    for bod in bodovi:
+        if bod is not None:
+            vazeci_bodovi.append(bod)
+    najbolji = sorted(vazeci_bodovi, reverse=True)[:k]
     return round(sum(najbolji), 2)
 
 
