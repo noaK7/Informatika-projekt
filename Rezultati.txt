@@ -1,0 +1,1 @@
+[{'ime': 'Ivan Horvat', 'kategorija': 'Junior', 'bodovi': 13.85, 'natjecanje': 'Trcanje 100m', 'status': 'zavrsio'}, {'ime': 'Marko Novak', 'kategorija': 'Junior', 'bodovi': 100.0, 'natjecanje': 'Trcanje 100m', 'status': 'zavrsio'}, {'ime': 'Ana Kovac', 'kategorija': 'Seniorke', 'bodovi': None, 'natjecanje': 'Trcanje 100m', 'status': 'nije zavrsio'}]
