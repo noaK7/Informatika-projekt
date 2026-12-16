@@ -36,6 +36,27 @@ def izracunaj_ukupne_bodove(bodovi, broj_natjecanja):
     return round(sum(najbolji), 2)
 
 
+
+def obradi_natjecatelje(natjecatelji):
+    grupirani = grupiraj_po_natjecateljima(natjecatelji)
+    obradeni = []
+    for ime, rezultati in grupirani.items():
+        bodovi = []
+        for rezultat in rezultati:
+            bodovi.append(rezultat["bodovi"])
+        ukupno = izracunaj_ukupne_bodove(
+            bodovi, len(rezultati)
+        )
+        natjecatelj = {
+            "ime": ime,
+            "kategorija": rezultati[0]["kategorija"],
+            "ukupno": ukupno
+        }
+        obradeni.append(natjecatelj)
+    return obradeni
+
+
+
 def sortiraj_natjecatelje(natjecatelji):
    def po_bodovima(natjecatelj):
        return natjecatelj["ukupno"]
