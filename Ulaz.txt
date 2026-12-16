@@ -1,1 +1,23 @@
-
+[
+    {
+        "ime": "Ivan Horvat",
+        "kategorija": "M14",
+        "natjecanje": "Trcanje 100m",
+        "vrijeme": 102.5,
+        "status": "zavrsio"
+    },
+    {
+        "ime": "Marko Novak",
+        "kategorija": "M14",
+        "natjecanje": "Trcanje 100m",
+        "vrijeme": 14.2,
+        "status": "zavrsio"
+    },
+    {
+        "ime": "Ana Kovac",
+        "kategorija": "M14",
+        "natjecanje": "Trcanje 100m",
+        "vrijeme": None,
+        "status": "nije zavrsio"
+    }
+]
